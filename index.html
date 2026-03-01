@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Shalom 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--rose:#ff4d6d;
+}
+
+/* 🌙 Night mode */
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:#f5dce4;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+transition:background 3s,color 2s;
+}
+
+/* ☀️ Day mode */
+body.day{
+background:linear-gradient(135deg,#ff9a9e,#fecfef);
+color:#2a2a2a;
+}
+
+/* 🌸 Falling emojis */
+#flower-field{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+}
+.falling{
+position:absolute;
+top:-40px;
+animation:fall linear forwards;
+opacity:.9;
+}
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* 💌 Main card */
+#main-card{
+background:rgba(20,25,40,.9);
+padding:40px 30px;
+border-radius:35px;
+width:85%;
+max-width:450px;
+z-index:10;
+box-shadow:0 20px 40px rgba(0,0,0,.5);
+transition:opacity 1s,background 1s;
+}
+body.day #main-card{
+background:rgba(197,240,202,.9);
+color:#2a2a2a;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:2.6em;
+color:var(--rose);
+margin-top:0;
+}
+
+.typing{
+min-height:180px;
+line-height:1.6;
+font-size:1.05em;
+}
+
+/* 💖 Buttons */
+.btn{
+background:var(--rose);
+border:none;
+color:white;
+padding:12px 32px;
+border-radius:50px;
+font-size:1em;
+cursor:pointer;
+margin:20px auto 0;
+display:block;
+box-shadow:0 5px 15px rgba(255,77,109,.4);
+}
+
+/* ❤️ Reveal screen */
+#reveal-screen{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:radial-gradient(circle,#1b2735,#090a0f);
+z-index:100;
+opacity:0;
+transition:opacity 3s;
+text-align:center;
+}
+
+.big-love{
+font-family:'Dancing Script',cursive;
+font-size:3.6em;
+color:white;
+animation:pulse 3s infinite alternate;
+}
+@keyframes pulse{
+to{ transform:scale(1.1); }
+}
+
+.back{
+margin-top:20px;
+background:white;
+color:#ff4d6d;
+font-weight:600;
+}
+
+/* 🌙 Toggle */
+#toggle{
+position:fixed;
+bottom:20px;
+right:20px;
+border:none;
+border-radius:30px;
+padding:10px 18px;
+cursor:pointer;
+z-index:200;
+}
+
+/* 💖 Floating profile */
+.floating-profile{
+position:fixed;
+top:23px;
+right:2px;
+z-index:10;
+pointer-events:none;
+}
+
+.heart-ring{
+width:95px;
+height:95px;
+padding:5px;
+background:linear-gradient(270deg,#ff4d6d,#ff9a9e,#ffd6e0,#ff4d6d);
+background-size:600% 600%;
+clip-path:path(
+"M47.5 85 C-10 45 15 -5 47.5 25 C80 -5 105 45 47.5 85 Z"
+);
+animation:borderFlow 6s ease infinite,
+float 4s ease-in-out infinite,
+heartbeat 2.2s ease-in-out infinite;
+box-shadow:0 0 15px rgba(255,77,109,.6),
+0 0 30px rgba(255,154,158,.4);
+}
+
+.heart-ring img{
+width:100%;
+height:100%;
+object-fit:cover;
+clip-path:inherit;
+background:#000;
+}
+
+@keyframes borderFlow{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+}
+@keyframes heartbeat{
+0%{transform:scale(1)}
+10%{transform:scale(1.08)}
+20%{transform:scale(1)}
+30%{transform:scale(1.05)}
+40%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-profile">
+<div class="heart-ring">
+<img src="profile.jpg" alt="Profile" onerror="this.src='fallback.jpg'">
+</div>
+</div>
+
+<div id="flower-field"></div>
+
+<div id="main-card">
+<h1>Hi Shalom…</h1>
+<div class="typing" id="typing"></div>
+<button class="btn" onclick="openReveal()">Read more…</button>
+</div>
+
+<div id="reveal-screen">
+<div class="big-love">I Love You,<br>Shalom ❤️</div>
+<p style="color:white;font-weight:900;">Forever Mine…</p>
+<div style="font-size:3em;">😘🌹💍</div>
+<button class="btn back" onclick="goBack()">← Back</button>
+</div>
+
+<button id="toggle" onclick="toggleMode()">☀️ Day Mode</button>
+
+<audio id="music" loop>
+<source src="soft-music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="type-sound">
+<source src="typing.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* 🌸 Falling emojis */
+const emojis=['😘','🌷','🌹','❤️','💖','💕','✨','💍'];
+const field=document.getElementById('flower-field');
+
+setInterval(()=>{
+const e=document.createElement('div');
+e.className='falling';
+e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+'vw';
+e.style.fontSize=(Math.random()*16+18)+'px';
+const d=Math.random()*5+7;
+e.style.animationDuration=d+'s';
+field.appendChild(e);
+setTimeout(()=>e.remove(),d*1000);
+},200);
+
+/* 💬 Texts */
+const dayText=`Good morning, sweetheart ☀️💖
+
+I hope today greets you gently and fills your heart with smiles.
+
+You are my sunshine, my happiness, and my favorite thought.
+
+Have a beautiful day, my dear 😘🥰😘🥰`;
+
+const nightText=`Good night, my love 🌙💖
+
+May your dreams be calm, warm, and full of peace.
+
+Sleep knowing you are deeply loved and cherished.
+
+Forever mine… 💕`;
+
+const typing=document.getElementById('typing');
+const typeSound=document.getElementById('type-sound');
+let timer;
+
+/* ⌨️ Typing effect */
+function typeText(text){
+typing.innerHTML='';
+let i=0;
+if(timer) clearTimeout(timer);
+
+function type(){
+if(i<text.length){
+typing.innerHTML+=text[i]==='\n' ? '<br>' : text[i];
+
+if(typeSound.paused){
+typeSound.currentTime=0;
+typeSound.play().catch(()=>{});
+}
+
+i++;
+timer=setTimeout(type,80);
+}
+}
+type();
+}
+
+typeText(nightText);
+
+/* 🌙☀️ Toggle */
+function toggleMode(){
+const isDay=document.body.classList.toggle('day');
+document.getElementById('toggle').textContent=
+isDay?'🌙 Night Mode':'☀️ Day Mode';
+
+setTimeout(()=>{
+typeText(isDay?dayText:nightText);
+},300);
+}
+
+/* 💖 Reveal */
+function openReveal(){
+const music=document.getElementById('music');
+music.volume=0.3;
+music.play().catch(()=>{});
+
+const card=document.getElementById('main-card');
+const reveal=document.getElementById('reveal-screen');
+
+card.style.opacity=0;
+setTimeout(()=>{
+card.style.display='none';
+reveal.style.display='flex';
+setTimeout(()=>reveal.style.opacity=1,100);
+},800);
+}
+
+function goBack(){
+const card=document.getElementById('main-card');
+const reveal=document.getElementById('reveal-screen');
+
+reveal.style.opacity=0;
+setTimeout(()=>{
+reveal.style.display='none';
+card.style.display='block';
+setTimeout(()=>card.style.opacity=1,100);
+typeText(document.body.classList.contains('day')?dayText:nightText);
+},800);
+}
+</script>
+
+</body>
+</html>
